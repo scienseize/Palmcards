@@ -7,7 +7,7 @@ description: Reference for PalmCards' session folder format — the sessions/ tr
 
 Everything is written under `sessions/` (gitignored). `palmcards/session.py` reads and writes the
 session folders; `GestureLog` in `gestures.py` writes the logs. The rules that always apply (crash-safe
-recording, supervised analysis, one clock, notes kept not referenced) are in CLAUDE.md; this is the
+recording, supervised analysis, one clock, notes kept not referenced) are in docs/spec.md; this is the
 format reference.
 
 ```
@@ -96,7 +96,7 @@ sessions/
 | `answer` | a Q&A round's answer (`main.py` key `y`): `{"question", "index", "of"}`; analysed like any take but kept off Review's board and table (the coach reads it for the round) |
 | `stopped` | `"auto"` when the take ended itself in quiet after the last sentence (a drill: after its speech); absent when the OK sign or a key stopped it |
 | `gaze_check` | only on a gaze-check take: `seed`, `t0` (app clock at take start) and `prompts` [{target: camera / notes / away, hint, t0, t1 (s from `t0`)}] |
-| `video` | only when video was asked for: `state` (`saved`; `interrupted` + `recovered` after a crash; `off` with the `reason`, e.g. PyAV missing; `failed` with the `error`; `deleted` after `python -m palmcards.data drop-video`), `file` (`take-NN.mp4`), `t_first` (app clock of its first frame: a moment `p` into the video is app time `t_first + p`), `frames`, `dropped` and `gaps` ([app time, frames] per run of dropped frames), `duration_s`, `codec`, `width`, `height`, `bitrate` |
+| `video` | only when video was on (the default): `state` (`saved`; `interrupted` + `recovered` after a crash; `off` with the `reason`, e.g. PyAV missing; `failed` with the `error`; `deleted` after `python -m palmcards.data drop-video`), `file` (`take-NN.mp4`), `t_first` (app clock of its first frame: a moment `p` into the video is app time `t_first + p`), `frames`, `dropped` and `gaps` ([app time, frames] per run of dropped frames), `duration_s`, `codec`, `width`, `height`, `bitrate` |
 | `fade` | only when fading cards were on (preference `fade`, key `w`; `palmcards/fade.py`): `hidden` ([sentence, word] pairs, the take's revision's indices, blanked at the take's start), `prompted` (the hidden words the stall prompt brought back during it). Review's FROM MEMORY row is the share of `hidden` the alignment says were said, less `prompted` |
 | `vision` | face, pose and hand features during the take: `state` (`recorded`; `off` with the `reason`, e.g. a model missing; `failed` with the `error` when the file couldn't be written), `file` (`take-NN.face.npz`), `calibration` (the id of the session's latest `ok` calibration when the take stopped, or null), `counts` per tracker (`results`, `found`, `deferred`: put off because the frame was late, `skipped`: the model was busy) and `hands.results` |
 | `live` | the voice follow during the take (display only, never the record): `engine`, `model`, `state` (`following` / `failed` ...), `words` confirmed, `lag_median_s` / `lag_p90_s` (confirmed after the word's end), `dropped_blocks`, `error` |
